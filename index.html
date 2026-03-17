@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obex Packaging — Product Management</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════ NAVBAR ════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-logo">
+        <div class="logo-circle">
+          <span class="logo-text">obex</span>
+        </div>
+      </div>
+      <div class="brand-info">
+        <span class="brand-name">Obex Packaging, Inc.</span>
+        <span class="brand-tagline">Flexible Packaging Solutions</span>
+      </div>
+    </div>
+
+    <div class="navbar-section-title" id="navSectionTitle">
+      <i class="fa-solid fa-boxes-stacked"></i>
+      <span>Product Management</span>
+    </div>
+
+    <div class="navbar-actions">
+      <button class="btn-icon" title="Notifications">
+        <i class="fa-regular fa-bell"></i>
+        <span class="badge">3</span>
+      </button>
+      <div class="user-avatar">JF</div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════ LAYOUT ════════════════════════════════ -->
+  <div class="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+
+        <div class="nav-group">
+          <span class="nav-group-label">Overview</span>
+          <a href="#" class="nav-item active" data-section="dashboard">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Products</span>
+          <a href="#" class="nav-item" data-section="main-products">
+            <i class="fa-solid fa-cube"></i>
+            <span>Main Products</span>
+            <span class="nav-count" id="countMainProducts">0</span>
+          </a>
+          <a href="#" class="nav-item" data-section="client-products">
+            <i class="fa-solid fa-building-user"></i>
+            <span>Client Products</span>
+            <span class="nav-count" id="countClientProducts">0</span>
+          </a>
+          <a href="#" class="nav-item" data-section="create-product">
+            <i class="fa-solid fa-plus"></i>
+            <span>New Product</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Catalog</span>
+          <a href="#" class="nav-item" data-section="categories">
+            <i class="fa-solid fa-tags"></i>
+            <span>Categories</span>
+            <span class="nav-count" id="countCategories">0</span>
+          </a>
+          <a href="#" class="nav-item" data-section="features">
+            <i class="fa-solid fa-star"></i>
+            <span>Features</span>
+            <span class="nav-count" id="countFeatures">0</span>
+          </a>
+        </div>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-stats">
+          <div class="stat-mini">
+            <span class="stat-mini-val" id="sidebarTotalProducts">—</span>
+            <span class="stat-mini-label">Products</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-mini-val" id="sidebarTotalVariants">—</span>
+            <span class="stat-mini-label">Variants</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-mini-val" id="sidebarTotalClients">—</span>
+            <span class="stat-mini-label">Clients</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+
+      <!-- ══ DASHBOARD ══ -->
+      <section id="section-dashboard" class="section active">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Dashboard</h1>
+            <p class="section-subtitle">Product Management Overview</p>
+          </div>
+          <button class="btn btn-primary" onclick="navigate('create-product')">
+            <i class="fa-solid fa-plus"></i> New Product
+          </button>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-gold">
+            <div class="kpi-icon"><i class="fa-solid fa-cube"></i></div>
+            <div class="kpi-body">
+              <span class="kpi-label">Main Products</span>
+              <span class="kpi-value" id="kpiMainProducts">0</span>
+              <span class="kpi-sub">Active catalogue</span>
+            </div>
+          </div>
+          <div class="kpi-card kpi-blue-light">
+            <div class="kpi-icon"><i class="fa-solid fa-cubes"></i></div>
+            <div class="kpi-body">
+              <span class="kpi-label">Children / Variants</span>
+              <span class="kpi-value" id="kpiVariants">0</span>
+              <span class="kpi-sub">Across all products</span>
+            </div>
+          </div>
+          <div class="kpi-card kpi-blue-mid">
+            <div class="kpi-icon"><i class="fa-solid fa-building-user"></i></div>
+            <div class="kpi-body">
+              <span class="kpi-label">Client Products</span>
+              <span class="kpi-value" id="kpiClientProducts">0</span>
+              <span class="kpi-sub">Assigned to clients</span>
+            </div>
+          </div>
+          <div class="kpi-card kpi-dark">
+            <div class="kpi-icon"><i class="fa-solid fa-tags"></i></div>
+            <div class="kpi-body">
+              <span class="kpi-label">Categories</span>
+              <span class="kpi-value" id="kpiCategories">0</span>
+              <span class="kpi-sub">Product families</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Products -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Products</h2>
+            <a href="#" class="link-action" onclick="navigate('main-products')">View all <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="recentProductsTable">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Variants</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recentProductsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ MAIN PRODUCTS ══ -->
+      <section id="section-main-products" class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Main Products</h1>
+            <p class="section-subtitle">Full product catalogue</p>
+          </div>
+          <button class="btn btn-primary" onclick="navigate('create-product')">
+            <i class="fa-solid fa-plus"></i> New Product
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchMainProducts" placeholder="Search by SKU, name…" oninput="filterMainProducts()" />
+          </div>
+          <select id="filterCategory" onchange="filterMainProducts()">
+            <option value="">All Categories</option>
+          </select>
+          <select id="filterStatus" onchange="filterMainProducts()">
+            <option value="">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="Draft">Draft</option>
+          </select>
+          <button class="btn btn-ghost" onclick="clearMainFilters()">
+            <i class="fa-solid fa-xmark"></i> Clear
+          </button>
+        </div>
+
+        <!-- Products Table -->
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table" id="mainProductsTable">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Features</th>
+                  <th>Variants</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="mainProductsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Product Detail Panel -->
+        <div id="productDetailPanel" class="detail-panel hidden">
+          <div class="detail-panel-header">
+            <div class="detail-panel-title">
+              <button class="btn-back" onclick="closeProductDetail()">
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+              <div>
+                <h2 id="detailProductName">—</h2>
+                <span id="detailProductSku" class="sku-badge"></span>
+              </div>
+            </div>
+            <div class="detail-panel-actions">
+              <button class="btn btn-ghost btn-sm" onclick="editCurrentProduct()">
+                <i class="fa-solid fa-pen"></i> Edit
+              </button>
+              <button class="btn btn-danger btn-sm" onclick="deleteCurrentProduct()">
+                <i class="fa-solid fa-trash"></i> Delete
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <!-- Info Card -->
+            <div class="card detail-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-circle-info"></i> Product Information</h3>
+                <span id="detailStatus" class="status-badge"></span>
+              </div>
+              <div class="info-grid" id="detailInfoGrid"></div>
+            </div>
+
+            <!-- Features Card -->
+            <div class="card detail-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-star"></i> Features</h3>
+              </div>
+              <div id="detailFeaturesList" class="tags-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Quantities (sub-table) -->
+          <div class="card mt-3">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-warehouse"></i> Quantities by Warehouse</h3>
+              <button class="btn btn-ghost btn-sm" onclick="openQuantityModal()">
+                <i class="fa-solid fa-plus"></i> Add
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="quantitiesTable">
+                <thead>
+                  <tr>
+                    <th>Warehouse</th>
+                    <th>Location</th>
+                    <th>Qty Available</th>
+                    <th>Qty Reserved</th>
+                    <th>Qty on Order</th>
+                    <th>Unit</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="quantitiesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Client Products linked -->
+          <div class="card mt-3">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-building-user"></i> Associated Client Products</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="linkedClientProductsTable">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Client SKU</th>
+                    <th>Client Product Name</th>
+                    <th>Qty</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="linkedClientProductsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ CLIENT PRODUCTS ══ -->
+      <section id="section-client-products" class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Client Products</h1>
+            <p class="section-subtitle">Products assigned to clients</p>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchClientProducts" placeholder="Search by SKU, name, client…" oninput="filterClientProducts()" />
+          </div>
+          <select id="filterClient" onchange="filterClientProducts()">
+            <option value="">All Clients</option>
+          </select>
+          <select id="filterClientStatus" onchange="filterClientProducts()">
+            <option value="">All Statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+          <button class="btn btn-ghost" onclick="clearClientFilters()">
+            <i class="fa-solid fa-xmark"></i> Clear
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>Client SKU</th>
+                  <th>Client Product Name</th>
+                  <th>Main Product</th>
+                  <th>Qty Assigned</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="clientProductsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ CREATE / EDIT PRODUCT ══ -->
+      <section id="section-create-product" class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title" id="formProductTitle">New Product</h1>
+            <p class="section-subtitle">Fill in the product information below</p>
+          </div>
+          <button class="btn btn-ghost" onclick="navigate('main-products')">
+            <i class="fa-solid fa-arrow-left"></i> Back to Products
+          </button>
+        </div>
+
+        <form id="productForm" onsubmit="submitProductForm(event)" class="form-layout">
+          <div class="form-grid">
+
+            <!-- Basic Info -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-circle-info"></i> Basic Information</h3>
+              </div>
+              <div class="form-body">
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label">SKU <span class="required">*</span></label>
+                    <input type="text" id="fieldSku" class="field-input" placeholder="e.g. OBX-001" required />
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Status <span class="required">*</span></label>
+                    <select id="fieldStatus" class="field-input" required>
+                      <option value="Active">Active</option>
+                      <option value="Draft">Draft</option>
+                      <option value="Inactive">Inactive</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label">Product Name <span class="required">*</span></label>
+                  <input type="text" id="fieldName" class="field-input" placeholder="Full product name" required />
+                </div>
+                <div class="field">
+                  <label class="field-label">Description</label>
+                  <textarea id="fieldDescription" class="field-input" rows="3" placeholder="Product description…"></textarea>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label">Category <span class="required">*</span></label>
+                    <select id="fieldCategory" class="field-input" required>
+                      <option value="">Select category…</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Unit of Measure</label>
+                    <select id="fieldUnit" class="field-input">
+                      <option value="kg">kg</option>
+                      <option value="g">g</option>
+                      <option value="pcs">pcs</option>
+                      <option value="rolls">rolls</option>
+                      <option value="boxes">boxes</option>
+                      <option value="m">m</option>
+                      <option value="m²">m²</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-star"></i> Features</h3>
+              </div>
+              <div class="form-body">
+                <div class="field">
+                  <label class="field-label">Assign Features</label>
+                  <div id="featuresCheckList" class="check-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dimensions -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-ruler-combined"></i> Dimensions &amp; Weight</h3>
+              </div>
+              <div class="form-body">
+                <div class="field-row field-row-3">
+                  <div class="field">
+                    <label class="field-label">Width (mm)</label>
+                    <input type="number" id="fieldWidth" class="field-input" placeholder="0" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Height (mm)</label>
+                    <input type="number" id="fieldHeight" class="field-input" placeholder="0" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Depth (mm)</label>
+                    <input type="number" id="fieldDepth" class="field-input" placeholder="0" />
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label">Weight (g)</label>
+                    <input type="number" id="fieldWeight" class="field-input" placeholder="0" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Material</label>
+                    <input type="text" id="fieldMaterial" class="field-input" placeholder="e.g. LDPE, PP…" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pricing -->
+            <div class="card form-card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-dollar-sign"></i> Pricing</h3>
+              </div>
+              <div class="form-body">
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label">Cost Price</label>
+                    <div class="input-prefix">
+                      <span>$</span>
+                      <input type="number" id="fieldCostPrice" class="field-input" step="0.01" placeholder="0.00" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label">Sale Price</label>
+                    <div class="input-prefix">
+                      <span>$</span>
+                      <input type="number" id="fieldSalePrice" class="field-input" step="0.01" placeholder="0.00" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" onclick="navigate('main-products')">Cancel</button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-floppy-disk"></i> Save Product
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ══ CATEGORIES ══ -->
+      <section id="section-categories" class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Categories</h1>
+            <p class="section-subtitle">Manage product categories</p>
+          </div>
+          <button class="btn btn-primary" onclick="openCategoryModal()">
+            <i class="fa-solid fa-plus"></i> New Category
+          </button>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Category List -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-list"></i> Category List</h3>
+              <div class="search-wrap compact">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchCategories" placeholder="Search…" oninput="filterCategories()" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Products</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="categoriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="card card-narrow">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-chart-pie"></i> By Category</h3>
+            </div>
+            <div id="categoryStats" class="stat-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ FEATURES ══ -->
+      <section id="section-features" class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Features</h1>
+            <p class="section-subtitle">Manage product features &amp; attributes</p>
+          </div>
+          <button class="btn btn-primary" onclick="openFeatureModal()">
+            <i class="fa-solid fa-plus"></i> New Feature
+          </button>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Feature List -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-list"></i> Feature List</h3>
+              <div class="search-wrap compact">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchFeatures" placeholder="Search…" oninput="filterFeatures()" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th>Products</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="featuresBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Feature tag cloud -->
+          <div class="card card-narrow">
+            <div class="card-header">
+              <h3 class="card-title"><i class="fa-solid fa-tags"></i> Feature Cloud</h3>
+            </div>
+            <div id="featureCloud" class="tag-cloud"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════════════ MODALS ═══════════════════════ -->
+
+  <!-- Category Modal -->
+  <div id="categoryModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="categoryModalTitle">New Category</h2>
+        <button class="modal-close" onclick="closeCategoryModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="categoryForm" onsubmit="submitCategoryForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="categoryId" />
+          <div class="field">
+            <label class="field-label">Category Name <span class="required">*</span></label>
+            <input type="text" id="categoryName" class="field-input" placeholder="e.g. Flexible Films" required />
+          </div>
+          <div class="field">
+            <label class="field-label">Description</label>
+            <textarea id="categoryDescription" class="field-input" rows="3" placeholder="Category description…"></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label">Color</label>
+            <div class="color-options" id="categoryColorOptions"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeCategoryModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk"></i> Save Category
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Feature Modal -->
+  <div id="featureModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="featureModalTitle">New Feature</h2>
+        <button class="modal-close" onclick="closeFeatureModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="featureForm" onsubmit="submitFeatureForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="featureId" />
+          <div class="field">
+            <label class="field-label">Feature Name <span class="required">*</span></label>
+            <input type="text" id="featureName" class="field-input" placeholder="e.g. UV Resistant" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label">Type</label>
+              <select id="featureType" class="field-input">
+                <option value="Property">Property</option>
+                <option value="Certification">Certification</option>
+                <option value="Material">Material</option>
+                <option value="Process">Process</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">Icon</label>
+              <input type="text" id="featureIcon" class="field-input" placeholder="fa-solid fa-shield" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Description</label>
+            <textarea id="featureDescription" class="field-input" rows="3" placeholder="Feature description…"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeFeatureModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk"></i> Save Feature
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quantity Modal -->
+  <div id="quantityModal" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Add Quantity</h2>
+        <button class="modal-close" onclick="closeQuantityModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="quantityForm" onsubmit="submitQuantityForm(event)">
+        <div class="modal-body">
+          <div class="field">
+            <label class="field-label">Warehouse <span class="required">*</span></label>
+            <input type="text" id="qtyWarehouse" class="field-input" placeholder="e.g. Main Warehouse" required />
+          </div>
+          <div class="field">
+            <label class="field-label">Location</label>
+            <input type="text" id="qtyLocation" class="field-input" placeholder="e.g. Row A, Shelf 3" />
+          </div>
+          <div class="field-row field-row-3">
+            <div class="field">
+              <label class="field-label">Available <span class="required">*</span></label>
+              <input type="number" id="qtyAvailable" class="field-input" placeholder="0" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Reserved</label>
+              <input type="number" id="qtyReserved" class="field-input" placeholder="0" />
+            </div>
+            <div class="field">
+              <label class="field-label">On Order</label>
+              <input type="number" id="qtyOnOrder" class="field-input" placeholder="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Unit</label>
+            <select id="qtyUnit" class="field-input">
+              <option value="kg">kg</option>
+              <option value="pcs">pcs</option>
+              <option value="rolls">rolls</option>
+              <option value="boxes">boxes</option>
+              <option value="m">m</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeQuantityModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk"></i> Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="deleteModal" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header modal-header-danger">
+        <h2><i class="fa-solid fa-triangle-exclamation"></i> Confirm Delete</h2>
+        <button class="modal-close" onclick="closeDeleteModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteMessage">Are you sure you want to delete this item? This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" id="deleteConfirmBtn">
+          <i class="fa-solid fa-trash"></i> Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
